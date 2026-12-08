@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop All Workwear — Ape House Workwear Co.</title>
+  <meta name="description" content="Browse Ape House workwear: canvas chore jackets, heavy work shirts, selvedge denim, work pants, wallets, lighters and pipes.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/img/logo.webp">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop">
+
+  <div id="site-header"></div>
+
+  <!-- Hero -->
+  <section class="hero hero--page hero--shop">
+    <div class="hero__bg" role="img" aria-label="Racks of black canvas jackets and folded selvedge denim inside the Ape House shop"></div>
+    <div class="hero__veil"></div>
+    <div class="hero__grain"></div>
+
+    <div class="container hero__inner">
+      <div class="breadcrumb-ape mb-2"><a href="index.html">Home</a> / Shop</div>
+      <span class="eyebrow reveal">Full catalogue</span>
+      <h1 class="reveal">The workshop<br>floor</h1>
+      <p class="hero__lede mt-3 mb-0 reveal">
+        Everything we make, in one place. Every piece is tested on site before it earns the Ape House stamp.
+      </p>
+    </div>
+  </section>
+
+  <!-- Catalogue -->
+  <section class="section" id="shopGridSection">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Sidebar -->
+        <aside class="col-lg-3">
+          <div class="filter-panel">
+            <h5 class="mb-2">Category</h5>
+            <ul class="filter-list" id="categoryList">
+              <li><button type="button" data-cat-btn="All" class="active">All Products <span class="count">12</span></button></li>
+              <li><button type="button" data-cat-btn="Outerwear">Outerwear <span class="count">2</span></button></li>
+              <li><button type="button" data-cat-btn="Shirts">Work Shirts <span class="count">2</span></button></li>
+              <li><button type="button" data-cat-btn="Work Pants">Work Pants <span class="count">2</span></button></li>
+              <li><button type="button" data-cat-btn="Denim">Selvedge Denim <span class="count">2</span></button></li>
+              <li><button type="button" data-cat-btn="Accessories">Accessories <span class="count">4</span></button></li>
+            </ul>
+
+            <h5 class="mt-4">Price ceiling</h5>
+            <input type="range" class="form-range" id="priceRange" min="75" max="500" step="5" value="500" aria-label="Maximum price">
+            <div class="d-flex justify-content-between mono text-cream-dim">
+              <span>RM 75</span><span id="priceLabel">RM 500.00</span>
+            </div>
+
+            <h5 class="mt-4">Refine</h5>
+            <label class="form-check-ape">
+              <input type="checkbox" data-flag="sale"> On sale only
+            </label>
+            <label class="form-check-ape">
+              <input type="checkbox" data-flag="stock"> In stock only
+            </label>
+
+            <div class="mt-4 pt-3" id="memberPerk" style="border-top:1px solid var(--line)">
+              <p class="mono text-cream-dim mb-2" style="font-size:.68rem">MEMBER PERK</p>
+              <p style="font-size:.85rem;margin-bottom:.6rem">Sign in to unlock member pricing and save your basket across devices.</p>
+              <a class="btn-ape sm block" href="login.html">Sign in</a>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Grid -->
+        <div class="col-lg-9">
+          <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+            <input class="form-control-ape" type="search" id="shopSearch" placeholder="Search: jacket, denim, wallet…" style="max-width:320px" aria-label="Search products">
+            <div class="d-flex align-items-center gap-2">
+              <label for="shopSort" class="form-label-ape mb-0 d-none d-sm-block">Sort</label>
+              <select class="form-select-ape" id="shopSort" style="width:auto" aria-label="Sort products">
+                <option value="featured">Most popular</option>
+                <option value="newest">Newest first</option>
+                <option value="priceAsc">Price: low to high</option>
+                <option value="priceDesc">Price: high to low</option>
+                <option value="rating">Highest rated</option>
+              </select>
+            </div>
+          </div>
+
+          <p class="mono text-cream-dim" id="resultMeta"></p>
+
+          <div class="row g-3" id="shopGrid"></div>
+
+          <div class="panel mt-4 p-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <div>
+              <strong style="font-family:var(--font-cond);text-transform:uppercase;letter-spacing:.1em">Need help picking a size?</strong>
+              <p class="mb-0 text-cream-dim" style="font-size:.86rem">Our fit guide is based on real workers, not runway models.</p>
+            </div>
+            <button class="btn-ape ghost sm" type="button" data-bs-toggle="modal" data-bs-target="#sizeGuideModal">Open size guide</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>

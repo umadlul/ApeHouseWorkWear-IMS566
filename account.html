@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account — Ape House Workwear Co.</title>
+  <meta name="description" content="Your Ape House member dashboard: orders, wishlist, spending and profile.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="assets/img/logo.webp">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="account">
+
+  <div id="site-header"></div>
+
+  <section class="page-banner">
+    <div class="container" id="accountPage">
+      <div class="d-flex align-items-center gap-3 flex-wrap">
+        <div class="auth-chip__avatar" id="accountAvatar" style="width:64px;height:64px;font-size:1.6rem">A</div>
+        <div>
+          <div class="breadcrumb-ape mb-1"><a href="index.html">Home</a> / My account</div>
+          <h1 class="mb-1" style="font-size:clamp(1.9rem,4.5vw,3rem)">Hey, <span id="accountName">member</span></h1>
+          <p class="mono text-cream-dim mb-0"><span id="accountEmail"></span> · <span id="accountSince"></span></p>
+        </div>
+        <div class="ms-auto d-flex gap-2 flex-wrap">
+          <a class="btn-ape ghost sm" href="shop.html">Shop</a>
+          <a class="btn-ape ghost sm d-none" id="adminShortcut" href="admin/index.html">Admin dashboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <!-- Stat cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <i class="bi bi-box-seam stat-card__icon"></i>
+            <div class="stat-card__label">Orders placed</div>
+            <div class="stat-card__value" id="statOrders">0</div>
+            <div class="stat-card__delta">Lifetime</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <i class="bi bi-wallet2 stat-card__icon"></i>
+            <div class="stat-card__label">Total spent</div>
+            <div class="stat-card__value" id="statSpend">RM 0.00</div>
+            <div class="stat-card__delta">Incl. SST</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <i class="bi bi-gem stat-card__icon"></i>
+            <div class="stat-card__label">Crew points</div>
+            <div class="stat-card__value" id="statPoints">0</div>
+            <div class="stat-card__delta">RM 10 = 1 point</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card">
+            <i class="bi bi-shield-check stat-card__icon"></i>
+            <div class="stat-card__label">Member tier</div>
+            <div class="stat-card__value" id="statTier">Canvas</div>
+            <div class="stat-card__delta">Spend RM 1,500 for Steel</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Spending chart -->
+        <div class="col-lg-8">
+          <div class="panel h-100">
+            <div class="panel__head">
+              <h2>Your spend, last 6 months</h2>
+              <span class="mono text-cream-dim">MYR</span>
+            </div>
+            <div class="panel__body">
+              <div style="height:280px"><canvas id="spendChart" aria-label="Line chart of your monthly spending" role="img"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile -->
+        <div class="col-lg-4">
+          <div class="panel h-100">
+            <div class="panel__head"><h2>Profile</h2></div>
+            <div class="panel__body">
+              <form id="profileForm" novalidate>
+                <div class="mb-3">
+                  <label class="form-label-ape" for="profileName">Display name</label>
+                  <input class="form-control-ape" id="profileName" type="text">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label-ape" for="profileEmail">Email</label>
+                  <input class="form-control-ape" id="profileEmail" type="email">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label-ape" for="profileSize">Usual shirt size</label>
+                  <select class="form-select-ape" id="profileSize">
+                    <option>S</option>
+                    <option selected>M</option>
+                    <option>L</option>
+                    <option>XL</option>
+                    <option>2XL</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label-ape" for="profileWaist">Waist measurement</label>
+                  <select class="form-select-ape" id="profileWaist">
+                    <option value="">Not set</option>
+                    <option>28 in · 71 cm</option>
+                    <option>30 in · 76 cm</option>
+                    <option>32 in · 81 cm</option>
+                    <option>34 in · 86 cm</option>
+                    <option>36 in · 91 cm</option>
+                    <option>38 in · 97 cm</option>
+                    <option>40 in · 102 cm</option>
+                    <option>42 in · 107 cm</option>
+                    <option>44 in · 112 cm</option>
+                  </select>
+                </div>
+                <button class="btn-ape block sm" type="submit">Save details</button>
+              </form>
+              <p class="mono text-cream-dim mt-3 mb-0" style="font-size:.66rem">DEMO ACCOUNT — CHANGES ARE NOT PERSISTED TO A SERVER</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order history -->
+      <div class="panel mt-4">
+        <div class="panel__head">
+          <h2>Order history</h2>
+          <span class="mono text-cream-dim">TRACKING LINKS SENT BY EMAIL</span>
+        </div>
+        <div class="panel__body p-0">
+          <div class="table-responsive">
+            <table class="table-ape">
+              <thead>
+                <tr><th>Order</th><th>Date</th><th class="num">Items</th><th class="num">Total</th><th>Status</th></tr>
+              </thead>
+              <tbody id="ordersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wishlist -->
+      <div class="section-head mt-5" id="wishlist">
+        <div>
+          <span class="eyebrow">Saved for later</span>
+          <h2 class="section-title" style="font-size:clamp(1.8rem,4vw,2.6rem)">Your wishlist</h2>
+        </div>
+        <a class="btn-ape ghost sm" href="shop.html">Add more</a>
+      </div>
+      <div class="row g-3" id="wishlistGrid"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>
