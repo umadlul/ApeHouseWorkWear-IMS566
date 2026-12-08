@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers — Ape House Admin</title>
+  <meta name="description" content="Ape House admin customer directory and loyalty tiers.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="../assets/img/logo.webp">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="admin-body" data-admin="users" data-title="Customers" data-subtitle="Member directory · tiers &amp; lifetime value">
+  <div class="admin-layout">
+    <aside class="admin-sidebar" id="adminSidebar"></aside>
+    <div class="admin-main">
+      <header class="admin-topbar" id="adminTopbar"></header>
+
+      <main class="admin-content" id="adminContent">
+        <div class="row g-3 mb-3">
+          <div class="col-6 col-xl-3">
+            <div class="kpi">
+              <div class="kpi__label">Total customers <i class="bi bi-people"></i></div>
+              <div class="kpi__value" id="kpiCustomers">0</div>
+              <div class="kpi__foot"><span class="kpi__delta">▲ 6 this month</span></div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="kpi alt">
+              <div class="kpi__label">Active members <i class="bi bi-person-check"></i></div>
+              <div class="kpi__value" id="kpiActive">0</div>
+              <div class="kpi__foot">Ordered in last 90 days</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="kpi">
+              <div class="kpi__label">Lifetime revenue <i class="bi bi-cash-coin"></i></div>
+              <div class="kpi__value" id="kpiLtv">RM 0</div>
+              <div class="kpi__foot">All members</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="kpi alt">
+              <div class="kpi__label">Avg. lifetime value <i class="bi bi-graph-up-arrow"></i></div>
+              <div class="kpi__value" id="kpiAvg">RM 0</div>
+              <div class="kpi__foot">Per customer</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-xl-7">
+            <div class="admin-card h-100">
+              <div class="admin-card__head">
+                <h2>New members per month</h2>
+                <span class="hint">Sign-ups 2025</span>
+              </div>
+              <div class="admin-card__body">
+                <div class="chart-box h-220">
+                  <canvas id="signupChart" role="img" aria-label="Bar chart of new customer sign-ups per month"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-5">
+            <div class="admin-card h-100">
+              <div class="admin-card__head">
+                <h2>Loyalty tier split</h2>
+                <span class="hint">% of members</span>
+              </div>
+              <div class="admin-card__body">
+                <div class="chart-box h-220">
+                  <canvas id="tierChart" role="img" aria-label="Doughnut chart of customer loyalty tiers"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card__head">
+            <h2>Customer directory</h2>
+            <div class="admin-filters">
+              <input class="form-control-ape" id="userSearch" type="search" placeholder="Search name or email…" style="max-width:220px" aria-label="Search customers">
+              <select class="form-select-ape" id="userTier" style="max-width:150px" aria-label="Filter by tier">
+                <option value="All">All tiers</option>
+                <option>Iron</option>
+                <option>Steel</option>
+                <option>Canvas</option>
+              </select>
+            </div>
+          </div>
+          <div class="admin-card__body p-0">
+            <div class="table-responsive">
+              <table class="table-ape admin-table">
+                <thead>
+                  <tr><th>Customer</th><th>Customer ID</th><th>Joined</th><th>City</th><th class="num">Orders</th><th class="num">Spent</th><th>Tier</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody id="userTableBody"></tbody>
+              </table>
+            </div>
+            <p class="mono text-cream-dim p-3 mb-0" style="font-size:.65rem" id="userCount"></p>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Customer modal -->
+  <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background:#141416;border:1px solid rgba(242,234,216,.15);border-radius:2px">
+        <div class="modal-header" style="border-color:rgba(242,234,216,.12)">
+          <h5 class="modal-title display" id="userModalLabel" style="font-size:1.3rem">Customer</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="userModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
